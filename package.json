@@ -1,0 +1,36 @@
+{
+  "name": "zz",
+  "version": "1.0.0",
+  "description": "This is description",
+  "license": "MIT",
+  "author": "lemon_qwq",
+  "type": "module",
+  "imports": {
+    "#root/*": "./*"
+  },
+  "main": "index.js",
+  "scripts": {
+    "test": "echo ok",
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "dependencies": {
+<<<<<<< HEAD
+=======
+    "dialog": "^0.3.1",
+>>>>>>> 1702420 (save progress)
+    "js-yaml": "^5.5.0",
+    "pino": "^10.4.0"
+  },
+  "build": {
+    "files": [
+      "**/*",
+      "!.vscode",
+      "!README.md"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^25.1.0"
+  }
+}

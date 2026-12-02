@@ -1,0 +1,89 @@
+<html>
+	<head>
+		<title>mods manager page</title>
+<<<<<<< HEAD
+	</head>
+	<body>
+		bbaa
+=======
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css" media="(prefers-color-scheme: light)">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism-tomorrow.min.css" media="(prefers-color-scheme: dark)">
+		<script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-yaml.min.js"></script>
+		<script>
+			window.electronAPI.onRunJs((code) => {
+				console.log(code);
+				new Function(code)();
+			});
+		</script>
+	</head>
+	<style>
+		body {
+				display: flex;
+				height: 100vh;
+				margin: 0;
+				padding: 8px;
+				box-sizing: border-box;
+				overflow: hidden;
+		}
+		div.mod_name{
+			font-family: consolas,'Courier New', Courier, monospace;
+		}
+		div.mod_name:hover{
+			background-color:cornsilk;
+			cursor: pointer;
+		}
+		.mods {
+				flex: 3;
+				min-width: 0;
+				overflow: auto;
+				border-right: 1px solid #ccc;
+		}
+		.texts {
+				flex: 7;
+				min-width: 0;
+				margin-left: 10px;
+				display: flex;
+				flex-direction: column;
+		}
+		.texts pre {
+				flex: 1;
+				min-height: 0;
+				margin: 0;
+				overflow: auto;
+		}
+	</style>
+	<body>
+		<div class="mods">
+		</div>
+		<div class="texts"><pre><code class="language-yaml">nothing here: true</code></pre></div>
+		<script>
+			(async()=>{
+				const res=await window.electronAPI.query({name:'all mod'})
+				for(let key in res){
+					document.querySelector('div.mods').insertAdjacentHTML('beforeend','<div class="mod_name"></div>');
+					const tmp=document.querySelectorAll('div.mods div.mod_name');
+					tmp[tmp.length-1].textContent=key
+					tmp[tmp.length-1].addEventListener('click', (event) => {
+						if(event.button==0){
+							document.querySelector('div.texts pre code').textContent=res[key]['yml']
+							Prism.highlightElement(document.querySelector('div.texts pre code'));
+						}
+					});
+				}
+				if(res.length==0){
+					document.querySelector('div.mods').textContent='\\varnothing'
+				}
+				window.delete_all=function(){
+          if(!window.confirm('Are you sure to delete ALL mods paths?\nIt will not delete mods themselves.'))return
+          window.electronAPI.send({name:'delete all mods paths'})
+				}
+				window.delete_errors=function(){
+          if(!window.confirm('Are you sure to delete ALL error mods paths?\nIt will not delete mods themselves.'))return
+          window.electronAPI.send({name:'delete all error mods paths'})
+				}
+			})()
+		</script>
+>>>>>>> 1702420 (save progress)
+	</body>
+</html>

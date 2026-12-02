@@ -1,0 +1,9 @@
+node_modules
+package-lock.json
+.vscode
+<<<<<<< HEAD
+dist
+=======
+dist
+*.exe
+>>>>>>> 1702420 (save progress)
