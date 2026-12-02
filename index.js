@@ -6,6 +6,8 @@ import {app,Menu} from 'electron'
 import {createModsManagerWind} from './mods.js'
 import {run_all_mods} from './mods.js'
 
+process.env.APPWORKDIR=import.meta.dirname
+
 app.whenReady().then(()=>{
 	logger.info('main process started')
 	setMainWindId(createWind(genWindId(),'index.html'))

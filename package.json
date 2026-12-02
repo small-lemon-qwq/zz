@@ -5,9 +5,6 @@
   "license": "MIT",
   "author": "lemon_qwq",
   "type": "module",
-  "imports": {
-    "#root/*": "./*"
-  },
   "main": "index.js",
   "scripts": {
     "test": "echo ok",
@@ -15,6 +12,7 @@
     "build": "electron-builder --win"
   },
   "dependencies": {
+    "custom-electron-prompt": "^1.6.1",
     "dialog": "^0.3.1",
     "js-yaml": "^5.5.0",
     "pino": "^10.4.0"
@@ -23,7 +21,8 @@
     "files": [
       "**/*",
       "!.vscode",
-      "!README.md"
+      "!README.md",
+      "!simple-mod"
     ]
   },
   "devDependencies": {
