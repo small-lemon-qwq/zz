@@ -9,6 +9,9 @@ const {setMainWindId,mainWindId}=await((async function(){
 const {createWind,genWindId,id2wind}=await((async function(){
     return await import(pathToFileURL(path.resolve(process.env.APPWORKDIR,'windows.js')).href);
 })())
+const {createModsManagerWind}=await((async function(){
+    return await import(pathToFileURL(path.resolve(process.env.APPWORKDIR,'mods.js')).href);
+})())
 import {app,Menu} from 'electron'
 import prompt from 'custom-electron-prompt'
 
