@@ -15,10 +15,7 @@
     "build": "electron-builder --win"
   },
   "dependencies": {
-<<<<<<< HEAD
-=======
     "dialog": "^0.3.1",
->>>>>>> 1702420 (save progress)
     "js-yaml": "^5.5.0",
     "pino": "^10.4.0"
   },

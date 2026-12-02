@@ -1,30 +1,3 @@
-<<<<<<< HEAD
-import {APPDATADIR} from "./values.js";
-import {createWind,id2wind} from './windows.js'
-import {logger} from "./log.js";
-
-export let ModsManagerWind=null
-
-export function createModsManagerWind(){
-    if(ModsManagerWind!==null){
-      if(id2wind.get(ModsManagerWind).isMinimized()) {
-        id2wind.get(ModsManagerWind).restore()
-      }
-      id2wind.get(ModsManagerWind).show()
-      id2wind.get(ModsManagerWind).focus()
-      return false
-    }
-    ModsManagerWind=createWind('mods.html',{
-      width: 400,
-      height: 300
-    });
-    logger.info({id:ModsManagerWind},'mods manager window created')
-    id2wind.get(ModsManagerWind).on('closed', () => {
-      logger.info({id:ModsManagerWind},'mods manager window closed')
-      ModsManagerWind=null
-    });
-    return true
-=======
 import {APPDATADIR} from './values.js'
 import path from 'node:path'
 import {createWind,genWindId,id2wind,windHandle,windRunJS,windListen} from './windows.js'
@@ -204,5 +177,4 @@ export function createModsManagerWind(){
     ModsManagerWind=null
   })
   return true
->>>>>>> 1702420 (save progress)
 }

@@ -7,15 +7,6 @@ contextBridge.exposeInMainWorld('electronAPI',{
   query: (data) => ipcRenderer.invoke(`query: ${id}`, data),
   send: (data) => ipcRenderer.send(`msg-renderer: ${id}`, data),
   onMessage: (callback) => {
-<<<<<<< HEAD
-    const listener = (_event, data) => {
-      return callback(data)
-    }
-    ipcRenderer.on(`msg-main: ${id}`, listener)
-    return () => {
-      ipcRenderer.removeListener('message-from-main', listener)
-    }
-=======
     const listener = (_, data) => {
       callback(data)
     }
@@ -28,6 +19,5 @@ contextBridge.exposeInMainWorld('electronAPI',{
     ipcRenderer.on(`run-js: ${id}`, (_, code) => {
         callback(code);
     });
->>>>>>> 1702420 (save progress)
   }
 })
