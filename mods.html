@@ -7,7 +7,6 @@
 		<script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-yaml.min.js"></script>
 		<script>
 			window.electronAPI.onRunJs((code) => {
-				console.log(code);
 				new Function(code)();
 			});
 		</script>
@@ -55,6 +54,8 @@
 		<script>
 			(async()=>{
 				const res=await window.electronAPI.query({name:'all mod'})
+				let flag=0
+				console.log(res)
 				for(let key in res){
 					document.querySelector('div.mods').insertAdjacentHTML('beforeend','<div class="mod_name"></div>');
 					const tmp=document.querySelectorAll('div.mods div.mod_name');
@@ -65,8 +66,9 @@
 							Prism.highlightElement(document.querySelector('div.texts pre code'));
 						}
 					});
+					flag=1
 				}
-				if(res.length==0){
+				if(flag==0){
 					document.querySelector('div.mods').textContent='\\varnothing'
 				}
 				window.delete_all=function(){

@@ -4,6 +4,7 @@ import {setMainWindId,mainWindId} from './values.js'
 import {createWind,genWindId,id2wind} from './windows.js'
 import {app,Menu} from 'electron'
 import {createModsManagerWind} from './mods.js'
+import {run_all_mods} from './mods.js'
 
 app.whenReady().then(()=>{
 	logger.info('main process started')
@@ -29,4 +30,10 @@ app.whenReady().then(()=>{
       }
     ])
   )
+  try{
+    run_all_mods()
+  }catch(err){
+    throw(err)
+    process.exit(1)
+  }
 })

@@ -25,19 +25,27 @@ export function createWind(id,html,set={}){
   id2wind.set(id,wind)
   wind2id.set(wind,id)
   logger.info({id:id,html:html},'window created')
-  wind.loadFile(html)
+  if(false||set.URL)wind.loadURL(html)
+  else wind.loadFile(html)
   return id
 }
 export function windHandle(id,callback){
-  ipcMain.handle(`query: ${id}`,callback)
+  ipcMain.handle(`query: ${id}`,(_, data) => {
+    logger.info({id:id},'get query from window')
+    return callback(data)
+  })
 }
 export function windListen(id,callback){
-  ipcMain.on(`msg-renderer: ${id}`, (event, data) => {
-    callback(data)
+  ipcMain.on(`msg-renderer: ${id}`, (_, data) => {
     logger.info({id:id},'get data from window')
+    callback(data)
   })
 }
 export function send2Wind(id,data){
-  webContents.send(`msg-main: ${id}`,data)
+  id2wind.get(id).webContents.send(`msg-main: ${id}`,data)
   logger.info({id:id},'send data to window')
+}
+export function windRunJS(id,code){
+  logger.info({id:id},'send js code to window')
+  id2wind.get(id).webContents.send(`run-js: ${id}`,code)
 }

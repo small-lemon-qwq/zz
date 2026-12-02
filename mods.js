@@ -5,6 +5,7 @@ import {logger} from './log.js'
 import fs from 'node:fs'
 import * as yaml from 'js-yaml'
 import {Menu,dialog} from 'electron'
+import { pathToFileURL } from 'node:url';
 
 export let ModsManagerWind=null
 
@@ -34,7 +35,42 @@ export function run_all_mods(){
   logger.info('run all mods')
   try{
     let all=get_all_mod()
-    
+    let name2id=new Map(),cnt=0,id2name=new Map()
+    for(let key in all){
+      name2id.set(key,cnt)
+      id2name.set(cnt,key)
+      logger.info({name:key,id:cnt},'give id to mod')
+      cnt++
+    }
+    let gr=Array.from({length:cnt},()=>[]),que=[],res=[],deg=Array.from({length:cnt},()=>0)
+    for(let key in all){
+      const de=all[key]['dependencies']||[]
+      de.forEach(fa=>{
+        logger.info({fa:name2id.get(fa),u:name2id.get(key)},'connect edge')
+        gr[name2id.get(fa)].push(name2id.get(key))
+      })
+      deg[name2id.get(key)]=de.length
+      if(de.length===0){
+        que.push(name2id.get(key))
+      }
+    }
+    while(que.length){
+      let u=que.pop()
+      res.push(u)
+      for(let v of gr[u]){
+        deg[v]--
+        if(deg[v]===0){
+          que.push(v)
+        }
+      }
+    }
+    logger.info({res:res},'get top sort res')
+    for(let mod of res){
+      if(!fs.existsSync(path.join(all[id2name.get(mod)]['dir'],'index.js'))){
+        throw new Error('Mod index.js not found')
+      }
+      import(pathToFileURL(path.resolve(all[id2name.get(mod)]['dir'],'index.js')).href);
+    }
   }catch(err){
     logger.error({err:err},'run all mods error')
     throw err
